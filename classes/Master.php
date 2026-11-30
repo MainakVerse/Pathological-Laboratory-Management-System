@@ -58,6 +58,7 @@ Class Master extends DBConnection {
 	}
 	function delete_message(){
 		extract($_POST);
+		$id = isset($id) ? (int)$id : 0;
 		$del = $this->conn->query("DELETE FROM `message_list` where id = '{$id}'");
 		if($del){
 			$resp['status'] = 'success';
